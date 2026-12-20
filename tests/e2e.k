@@ -1,0 +1,18 @@
+import std;
+import pixels_thumbnail from "..";
+
+fn main() {
+    var s = pixels_thumbnail::FitSpec { src_w: 400, src_h: 200, max_w: 100, max_h: 100, cover: false };
+    let r = pixels_thumbnail::fit_box(s);
+    assert(r.ok && r.rc == 0 && r.out_w == 100 && r.out_h == 50);
+
+    var bad = pixels_thumbnail::FitSpec { src_w: 400, src_h: 200, max_w: 0, max_h: 100, cover: false };
+    let e = pixels_thumbnail::fit_box(bad);
+    assert(!e.ok && e.rc == 2);
+    assert(pixels_thumbnail::thumbnail_diagnostic(e.rc) == "invalid_target_box");
+
+    var cov = pixels_thumbnail::FitSpec { src_w: 400, src_h: 200, max_w: 100, max_h: 100, cover: true };
+    let r2 = pixels_thumbnail::fit_box(cov);
+    assert(r2.ok && r2.out_w == 200 && r2.out_h == 100);
+    print("E2E OK");
+}

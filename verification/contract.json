@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 缩略图等比适配算子，支持 Contain(内接)与 Cover(外接)模式，维持纵横比且内接模式严格满足 out <= max_box 与 >= 1x1。",
+  "domain": "源宽高、目标框宽高(0/100/200)与适配模式共 24 组缩略图验证。",
+  "mutant": [
+    "    if req.src_w * req.max_h >= req.src_h * req.max_w {",
+    "    if req.src_w * req.max_h < req.src_h * req.max_w {"
+  ]
+}
