@@ -1,6 +1,6 @@
 # k-pixels-thumbnail
 
-K1439 · 缩略图生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1439 · 缩略图生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 缩略图等比适配算子，支持 Contain(内接)与 Cover(外接)模式，维持纵横比且内接模式严格满足 out <= max_box 与 >= 1x1。
 
@@ -11,7 +11,7 @@ K1439 · 缩略图生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_thumbnail;`：
 
 ```sh
-k add kense-labs/k-pixels-thumbnail --version "^0.1.0"
+k add kense-labs/k-pixels-thumbnail --version "^0.1.1"
 k lock
 k audit
 ```
