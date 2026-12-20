@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_thumbnail_core;
 
 import std;
 

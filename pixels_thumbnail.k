@@ -1,7 +1,7 @@
 namespace pixels_thumbnail;
 
 import std;
-import .internal.core;
+import .internal.pixels_thumbnail_core;
 
 struct FitSpec {
     src_w: i64  = 400,
@@ -38,18 +38,18 @@ fn fit_box(req: FitSpec&) -> FitResult {
     if !req.cover {
         if req.src_w * req.max_h >= req.src_h * req.max_w {
             ow = req.max_w;
-            oh = core::max1((req.src_h * req.max_w) / req.src_w);
+            oh = pixels_thumbnail_core::max1((req.src_h * req.max_w) / req.src_w);
         } else {
             oh = req.max_h;
-            ow = core::max1((req.src_w * req.max_h) / req.src_h);
+            ow = pixels_thumbnail_core::max1((req.src_w * req.max_h) / req.src_h);
         }
     } else {
         if width_limited {
             oh = req.max_h;
-            ow = core::max1((req.src_w * req.max_h) / req.src_h);
+            ow = pixels_thumbnail_core::max1((req.src_w * req.max_h) / req.src_h);
         } else {
             ow = req.max_w;
-            oh = core::max1((req.src_h * req.max_w) / req.src_w);
+            oh = pixels_thumbnail_core::max1((req.src_h * req.max_w) / req.src_w);
         }
     }
     return FitResult { ok: true, rc: 0, out_w: ow, out_h: oh };
