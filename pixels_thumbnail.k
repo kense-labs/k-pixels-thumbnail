@@ -18,14 +18,14 @@ struct FitResult {
     out_h: i64  = 0,
 }
 
-fn thumbnail_diagnostic(rc: i64) -> const u8[:] {
+inline fn thumbnail_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_source_dimensions"; }
     if rc == 2 { return "invalid_target_box"; }
     return "unknown_error";
 }
 
-fn fit_box(req: FitSpec&) -> FitResult {
+inline fn fit_box(req: FitSpec&) -> FitResult {
     if req.src_w <= 0 || req.src_h <= 0 || req.src_w > 65536 || req.src_h > 65536 {
         return FitResult { ok: false, rc: 1, .. };
     }
